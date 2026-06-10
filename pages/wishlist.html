@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist – Vogue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/e-commerce/assets/css/wishlist.css" />
+  <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css"/>
+  <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css"/>
+  <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css"/>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+   <div id="topbar"></div>
+    <script>
+        fetch("/e-commerce/components/navbar.html")
+.then(response=>response.text())
+.then(data=>{
+    document.getElementById("topbar").innerHTML=data;
+})
+
+
+
+    </script>
+  </header>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <span>COVID 19 UPDATE: WORLDWIDE FREESHIP ✈</span>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <span>Wishlist</span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+      <h1>Wishlist</h1>
+      <p>Save items for later</p>
+    </div>
+
+    <!-- WISHLIST TABLE -->
+    <div class="wishlist-container">
+      <table class="wishlist-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="col-product">Product</th>
+            <th class="col-price">Price</th>
+            <th class="col-status">Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="wishlistBody">
+          <!-- Items injected by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INSTAGRAM SECTION -->
+    <div id="Instagram"></div>
+    <script>
+        fetch("/e-commerce/components/instagram.html")  
+        .then(response=>response.text())
+        .then(data=>{
+            document.getElementById("Instagram").innerHTML=data;
+        })
+    </script>
+  </main>
+
+  <!-- FOOTER -->
+<div id="footer"></div>
+<script>
+    fetch("/e-commerce/components/footer.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("footer").innerHTML = data;
+        })
+</script>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/e-commerce/assets/js/wishlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vogue — Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/e-commerce/assets/css/collection.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+</head>
+<body>
+  
+ <div id="navbar"></div>
+<script>
+  fetch("/e-commerce/components/navbar.html")
+  .then(response=>response.text())
+  .then(data=>{
+      document.getElementById("navbar").innerHTML=data;
+  })
+  
+</script>
+
+  <div class="hero-banner">
+    <div class="hero-label">Summer 2025</div>
+    <h1 class="hero-title">Elevated <span>Performance</span></h1>
+    <button class="hero-cta">Shop the Collection</button>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="">Home</a><span>/</span><span id="breadcrumbTitle">All Products</span>
+  </div>
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <div class="filter-title">Filters</div>
+      
+      <div class="filter-section">
+        <div class="filter-section-title">Category</div>
+        <label class="filter-option"><input type="checkbox" value="Jeans" onchange="applyFilters()"> Jeans</label>
+        <label class="filter-option"><input type="checkbox" value="Shirts" onchange="applyFilters()"> Shirts</label>
+        <label class="filter-option"><input type="checkbox" value="Tops" onchange="applyFilters()"> Tops</label>
+        <label class="filter-option"><input type="checkbox" value="Footwear" onchange="applyFilters()"> Footwear</label>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Color</div>
+        <div class="color-swatches">
+          <div class="swatch" style="background:#fff; border:1px solid #ddd;" data-color="White" onclick="toggleSwatch(this)"></div>
+          <div class="swatch" style="background:#1a1a1a;" data-color="Black" onclick="toggleSwatch(this)"></div>
+          <div class="swatch" style="background:#1e3a6e;" data-color="Navy" onclick="toggleSwatch(this)"></div>
+          <div class="swatch" style="background:#c8a87a;" data-color="Beige" onclick="toggleSwatch(this)"></div>
+          <div class="swatch" style="background:#808080;" data-color="Grey" onclick="toggleSwatch(this)"></div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Size</div>
+        <div class="size-options">
+          <button class="size-btn active" data-size="S" onclick="toggleSize(this)">S</button>
+          <button class="size-btn" data-size="M" onclick="toggleSize(this)">M</button>
+          <button class="size-btn" data-size="L" onclick="toggleSize(this)">L</button>
+          <button class="size-btn" data-size="XL" onclick="toggleSize(this)">XL</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Price Range</div>
+        <div class="price-range">
+          <div id="priceDisplay">$0 — $400</div>
+          <input type="range" min="0" max="400" value="400" oninput="updatePrice(this)">
+        </div>
+      </div>
+
+      <button class="clear-filter" id="clearFilterBtn" onclick="clearFilters()">Clear Filter (0)</button>
+    </aside>
+
+    <main class="products-area">
+      <div class="products-header">
+        <div>
+          <span class="products-title" id="mainTitle">All Products</span>
+          <span class="products-count" id="countLabel">0 items found</span>
+        </div>
+        <div class="sort-row">
+          <span class="sort-label">Sort by:</span>
+          <select class="sort-select">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products injected by JS -->
+      </div>
+
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">Next</button>
+      </div>
+    </main>
+  </div>
+  <div id="Instagram"></div>
+  <script>
+    // Load Instagram component
+    fetch('/e-commerce/components/Instagram.html')
+.then(response=>response.text())
+.then(data=>{
+    document.getElementById("Instagram").innerHTML = data;
+}   )
+</script>
+
+
+ <div id="footer"></div>
+<script>
+  // Load footer component
+    fetch('/e-commerce/components/footer.html')
+        .then(response => response.text())
+        .then(data => {
+        document.getElementById('footer').innerHTML = data;
+        })
+        .catch(error => console.error('Error loading footer:', error));
+</script>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="cartModal" onclick="closeOnOverlay(event, 'cartModal')">
+    <div class="slide-panel">
+      <div class="panel-header">
+        <div class="panel-title">Shopping Cart</div>
+        <button class="close-btn" onclick="closePanel('cartModal')">✕</button>
+      </div>
+      <div id="cartList" style="flex:1; overflow-y:auto;"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+        <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="orderModal" onclick="closeOnOverlay(event, 'orderModal')">
+    <div class="slide-panel">
+      <div class="panel-header">
+        <div class="panel-title">Order History</div>
+        <button class="close-btn" onclick="closePanel('orderModal')">✕</button>
+      </div>
+      <div id="orderList" style="flex:1; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal" onclick="closeOnOverlay(event, 'checkoutModal')">
+    <div class="slide-panel" style="width:500px;">
+      <div class="panel-header">
+        <div class="panel-title">Checkout</div>
+        <button class="close-btn" onclick="closePanel('checkoutModal')">✕</button>
+      </div>
+      
+      <div style="flex:1; overflow-y:auto; padding-right:4px;">
+        <div class="filter-section-title" style="margin-bottom:12px;">Order Summary</div>
+        <div id="checkoutSummary" style="background:#f9f7f4; padding:16px; margin-bottom:20px;"></div>
+
+        <div class="filter-section-title" style="margin-bottom:12px;">Coupon Code</div>
+        <div class="coupon-row">
+          <input class="checkout-input" type="text" id="couponInput" placeholder="Enter code…" style="margin-bottom:0;">
+          <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="couponMsg" class="coupon-msg"></div>
+
+        <div class="filter-section-title" style="margin-bottom:12px;">Shipping Information</div>
+        <input class="checkout-input" type="text" placeholder="Full Name">
+        <input class="checkout-input" type="text" placeholder="Address">
+        <input class="checkout-input" type="text" placeholder="City, ZIP Code">
+
+        <div class="filter-section-title" style="margin-bottom:12px; margin-top:10px;">Payment Method</div>
+        <div class="payment-options">
+          <button class="payment-option selected" id="payVisa" onclick="selectPayment('visa')">
+            <div class="payment-option-icon">💳</div>
+            <div class="payment-option-label">VISA / Card</div>
+          </button>
+          <button class="payment-option" id="payQR" onclick="selectPayment('qr')">
+            <div class="payment-option-icon">📱</div>
+            <div class="payment-option-label">QR Code</div>
+          </button>
+        </div>
+
+        <div class="visa-fields show" id="visaFields">
+          <input class="checkout-input" type="text" placeholder="Card Number" maxlength="19" oninput="formatCard(this)">
+          <div style="display:flex; gap:10px;">
+            <input class="checkout-input" type="text" placeholder="MM / YY" maxlength="7">
+            <input class="checkout-input" type="text" placeholder="CVV" maxlength="3">
+          </div>
+        </div>
+
+        <div class="qr-box" id="qrBox">
+          <div class="qr-placeholder">📲</div>
+          <div class="qr-label">Scan with your banking app to complete payment</div>
+          <div style="font-size:12px; font-weight:600; margin-top:10px;" id="qrAmount"></div>
+        </div>
+      </div>
+
+      <button class="place-order-btn" onclick="placeCheckoutOrder()">PLACE ORDER</button>
+    </div>
+  </div>
+
+  <div id="successToast" style="position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(80px); background:#1a1a1a; color:#fff; padding:14px 28px; font-size:12px; letter-spacing:.08em; z-index:3000; transition:transform .4s, opacity .4s; opacity:0; pointer-events:none;">
+    ✓ Order placed successfully!
+  </div>
+
+  <script src="/e-commerce/assets/js/collection.js"></script>
+</body>
+</html>

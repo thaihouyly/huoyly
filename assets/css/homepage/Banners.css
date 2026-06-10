@@ -1,0 +1,304 @@
+/* --- Base Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background-color: #fafafa;
+    color: #1a1a1a;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- Shared Components (ប៊ូតុងរចនាបថទំនើប) --- */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-radius: 0px; 
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+}
+
+.btn-secondary:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- 1. Hero Section (រូបភាពផ្ទៃខាងក្រោយមនុស្សស្រី ៤ នាក់) --- */
+.hero-section {
+    background-color: #e3cfc6; 
+    background-image: url('/image/37edd82ef385e0e33bcddbdd885152be.jpg'); 
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 10%;
+    margin-bottom: 35px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1.2s ease-out; 
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 400px;
+    z-index: 2;
+}
+
+.hero-content h2 {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.link-text {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+/* បង្កើតបន្ទាត់រត់ខាងក្រោមលីងពេល Hover */
+.link-text::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: -3px;
+    left: 0;
+    background-color: #ffffff;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease;
+}
+
+.link-text:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* --- 2. Promo Grid --- */
+.promo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.promo-card {
+    background-color: #f4f4f4;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    background-size: cover;
+    background-position: left center;
+    transition: all 0.4s ease;
+}
+
+.promo-card:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+}
+
+.promo-tee {
+    background-image: url('/image/5b8502c685a883bffceda38a93f781b8.jpg'); 
+    background-repeat: no-repeat;
+    justify-content: flex-end;
+}
+
+.promo-afterpay {
+    background-image: url('https://via.placeholder.com/300x220?text=Model');
+    background-repeat: no-repeat;
+    justify-content: flex-end;
+}
+
+.promo-content {
+    text-align: center;
+    width: 50%;
+}
+
+.promo-content h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.promo-content p {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 20px;
+}
+
+.brand-logo {
+    max-width: 120px;
+    margin-bottom: 12px;
+}
+
+/* --- 3. Shop By Section (ស្ទីលកញ្ចក់ថ្លាពេញនិយម) --- */
+.shop-by-section {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 40px;
+    text-transform: capitalize;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.category-item {
+    text-decoration: none;
+}
+
+.category-img-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; 
+    background-color: #eaeaea;
+    overflow: hidden;
+    border-radius: 4px; 
+}
+
+.category-img-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ពេល Hover ឱ្យរូបភាពពង្រីកធំទំនើប */
+.category-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ស្ទីលអក្សរកញ្ចក់ថ្លា (Glassmorphism) */
+.category-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.category-item:hover .category-label {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* --- 4. Brand Footer --- */
+.brand-footer {
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 4px;
+}
+
+.footer-statement {
+    font-size: 15px;
+    font-weight: 400;
+    color: #222222;
+    max-width: 600px;
+    margin: 0 auto 12px auto;
+}
+
+.sub-footer {
+    color: #888888;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .category-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .promo-grid { grid-template-columns: 1fr; }
+    .category-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .hero-section { justify-content: center; padding: 20px; height: 480px; }
+    .hero-content h2 { font-size: 34px; }
+}

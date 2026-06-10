@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs — StyleShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/e-commerce/assets/css/FAQs.css">
+  <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css">
+  <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+  <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+</head>
+<div id="topbar"></div>
+<script>  
+  // Load topbar component
+  fetch('/e-commerce/components/navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('topbar').innerHTML = data;
+    })
+    .catch(error => console.error('Error loading navbar:', error));
+</script>
+<body>                 
+
+<!-- PROMO BANNER -->
+
+  
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Help Center</div>
+  <h1>Frequently Asked Questions</h1>
+  <p>Everything you need to know about shopping, shipping, returns, and more.</p>
+  <div class="search-wrap">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="e.g. How do I return an item?" autocomplete="off" />
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- TABS -->
+  <div class="tabs" id="tabsContainer">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="orders">Orders</button>
+    <button class="tab" data-cat="shipping">Shipping</button>
+    <button class="tab" data-cat="returns">Returns</button>
+    <button class="tab" data-cat="sizing">Sizing</button>
+    <button class="tab" data-cat="payment">Payment</button>
+    <button class="tab" data-cat="account">Account</button>
+  </div>
+
+  <!-- FAQ LIST -->
+  <div id="faqContainer"></div>
+
+  <!-- CONTACT SECTION -->
+  <div class="contact-section">
+    <div class="contact-card">
+      <div class="contact-card-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h4>Live Chat</h4>
+      <p>Chat with our style team in real time — available Mon–Sat, 9am–6pm.</p>
+      <a href="#">Start chat →</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+      </div>
+      <h4>Email Us</h4>
+      <p>Send us a message and we'll get back to you within 24 hours.</p>
+      <a href="mailto:hello@styleshop.com">hello@styleshop.com →</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.09 4.18 2 2 0 0 1 5.07 2h3a2 2 0 0 1 2 1.72 12.05 12.05 0 0 0 .66 2.68 2 2 0 0 1-.45 2.11L9.09 9.91A16 16 0 0 0 14.09 15l1.4-1.4a2 2 0 0 1 2.11-.45 12.05 12.05 0 0 0 2.68.66A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h4>Call Us</h4>
+      <p>Speak directly with our team — Mon–Fri, 9am–5pm local time.</p>
+      <a href="tel:+1234567890">+1 (234) 567-890 →</a>
+    </div>
+  </div>
+
+</div>
+<div id="instagram"></div>
+<script>
+  // Load instagram component
+  fetch('/e-commerce/components/Instagram.html')
+  .then(response=>response.text())
+  .then(data=>{
+      document.getElementById("instagram").innerHTML=data;
+  })
+  .catch(error=>console.error("Error loading instagram:",error));
+</script>
+
+<!-- FOOTER -->
+ <div id="footer"></div>
+<script>
+  // Load footer content from external file
+  fetch('/e-commerce/components/footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer').innerHTML = data;
+    })
+    .catch(error => console.error('Error loading footer:', error));
+</script>
+
+<script src="/e-commerce/assets/js/FAQs.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Error Page</title>
+    <link rel="stylesheet" href="/e-commerce/assets/css/Page404.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div id="topbar"></div>
+<script>
+    // Load topbar component
+    fetch('/e-commerce/components/navbar.html') 
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('topbar').innerHTML = data;
+        })
+    .catch(error => console.error('Error loading navbar:', error));
+</script>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        COVID 19 UPDATE: WORLDWIDE FREE SHIPPING
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        Home / 404 Page
+    </div>
+
+    <!-- Main Section -->
+    <section class="error-section">
+        <div class="glitch-container">
+            <div class="glitch-image">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500"
+                    alt="Face">
+            </div>
+        </div>
+
+        <div class="error-content">
+            <span>Error 404...</span>
+            <h1>Page not found</h1>
+            <p>
+                We looked everywhere for this page.
+                Are you sure the website URL is correct?
+            </p>
+            <a href="/e-commerce/pages/homepage/index.html">Go To HomePage</a>
+        </div>
+    </section>
+<div id="instagram"></div>
+    <script>
+        // Load instagram component
+        fetch('/e-commerce/components/instagram.html')
+        .then(response=>response.text())
+        .then(data=>{
+            document.getElementById("instagram").innerHTML=data;
+        })
+        </script>
+    <!-- Footer -->
+    <div id="footer"></div>
+<script>
+    // Load footer component
+    fetch('/e-commerce/components/footer.html')
+    .then(response=>response.text())
+    .then(data=>{
+        document.getElementById("footer").innerHTML=data;
+    })
+    .catch(error=>console.error("Error loading footer:",error));
+</script>
+
+
+    <script src="/e-commerce/assets/js/Page404.js"></script>
+</body>
+</html>

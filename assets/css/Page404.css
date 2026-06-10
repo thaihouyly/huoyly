@@ -1,0 +1,126 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#111;
+}
+
+
+.announcement{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    padding:12px;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.breadcrumb{
+    padding:20px 40px;
+    font-size:13px;
+    color:#666;
+}
+
+.error-section{
+    background:#0e0b16;
+    color:white;
+    min-height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:80px;
+    padding:60px;
+}
+
+.glitch-container{
+    width:300px;
+    position:relative;
+}
+
+.glitch-image{
+    position:relative;
+    overflow:hidden;
+}
+
+.glitch-image img{
+    width:100%;
+    display:block;
+    filter:grayscale(100%);
+}
+
+.glitch-image::before,
+.glitch-image::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:inherit;
+    mix-blend-mode:screen;
+}
+
+.glitch-image::before{
+    background:rgba(255,0,0,0.3);
+    transform:translate(-5px,0);
+    animation:glitch1 2s infinite;
+}
+
+.glitch-image::after{
+    background:rgba(0,255,255,0.3);
+    transform:translate(5px,0);
+    animation:glitch2 2s infinite;
+}
+
+@keyframes glitch1{
+    0%,100%{transform:translate(-5px,0);}
+    20%{transform:translate(-15px,5px);}
+    40%{transform:translate(-3px,-4px);}
+    60%{transform:translate(-12px,3px);}
+}
+
+@keyframes glitch2{
+    0%,100%{transform:translate(5px,0);}
+    20%{transform:translate(15px,-5px);}
+    40%{transform:translate(3px,4px);}
+    60%{transform:translate(12px,-3px);}
+}
+
+.error-content span{
+    color:#aaa;
+}
+
+.error-content h1{
+    font-size:48px;
+    margin:15px 0;
+}
+
+.error-content p{
+    max-width:350px;
+    line-height:1.8;
+    color:#c7c7c7;
+    margin-bottom:25px;
+}
+.error-content a{
+    color:#040000;
+    text-decoration:none;
+}
+
+.error-content a{
+    padding:12px 28px;
+    border:none;
+    background:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.error-content a:hover{
+    background:#dddddd;
+}
+

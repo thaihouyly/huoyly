@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/homepage/style.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/homepage/Categories Section.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/homepage/Bestseller.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/homepage/Banners.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/homepage/journal-card.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+
+</head>
+<body>
+
+    <div id="navbar"></div>
+    <script>
+        fetch("/e-commerce/components/navbar.html")
+        .then(response=>response.text())
+        .then(data=>{
+            document.getElementById("navbar").innerHTML=data;
+        })
+        
+    </script>
+
+    <main class="hero-container">
+        <div class="hero-card scale-up">
+            <div class="hero-content slide-in-left">
+                <h1 class="hero-title">Summer's<br>Coming...</h1>
+                <p class="hero-description">
+                    Discover our newest fashion collection for 2025. Elegant style with premium quality.
+                </p>
+                <a href="/e-commerce/pages/collection.html" class="btn-shop">SHOP NOW <i class="fa-solid fa-arrow-right icon-arrow"></i></a>
+            </div>
+
+            <div class="hero-image-box slide-in-right">
+                <img src="/e-commerce/assets/images/37edd82ef385e0e33bcddbdd885152be.jpg" alt="Fashion Model">
+                
+                <div class="img-overlay-text top-left">20 S/S VOL.1</div>
+                <div class="img-overlay-text top-center">Withmin</div>
+                <div class="img-overlay-text top-right">NEW PRODUCT</div>
+            </div>
+        </div>
+    </main>
+
+    <section class="categories-section">
+        <div class="categories-grid">
+            
+            <a href="#" class="category-card">
+                <div class="category-image">
+                    <img src="/e-commerce/assets/images/0e1968545a478b4c37226abab3c6359a.jpg" alt="Women Fashion">
+                </div>
+                <h3 class="category-title">Women</h3>
+            </a>
+
+            <a href="#" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=600&auto=format&fit=crop" alt="Men Fashion">
+                </div>
+                <h3 class="category-title">Men</h3>
+            </a>
+
+            <a href="#" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=600&auto=format&fit=crop" alt="Accessories">
+                </div>
+                <h3 class="category-title">Accessories</h3>
+            </a>
+
+        </div>
+    </section>
+<div id="Bestseller"></div>
+
+<script>
+fetch("/e-commerce/pages/homepage/Bestseller.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("Bestseller").innerHTML = data;
+    })
+    .catch(err => console.log(err));
+</script>
+   
+<div id="Banners"></div>
+
+<script>
+fetch("/e-commerce/pages/homepage/Banners.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("Banners").innerHTML = data;
+    })
+    .catch(err => console.log(err));
+</script>
+
+<div id="journal-card"></div>
+
+<script>
+fetch("/e-commerce/pages/homepage/journal-card.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("journal-card").innerHTML = data;
+    })
+    .catch(err => console.log(err));
+</script>
+
+<div id="instagram"></div>
+
+<script>
+fetch("/e-commerce/components/Instagram.html")
+.then(response=>response.text())
+.then(data=>{
+    document.getElementById("instagram").innerHTML = data;
+}   )
+</script>
+
+
+    <div id="footer"></div>
+<script>
+    fetch('/e-commerce/components/footer.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('footer').innerHTML = data;
+    })
+
+</script>
+</body>
+</html>

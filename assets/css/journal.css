@@ -1,0 +1,117 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat', sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#111;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+.announcement{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    padding:10px;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.breadcrumb{
+    padding:30px 0;
+    color:#777;
+    font-size:13px;
+}
+
+/* Journal */
+.journal-section{
+    text-align:center;
+   
+
+}
+
+
+.journal-section h1{
+    font-size:42px;
+    margin-bottom:50px;
+}
+
+.blog-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.card .date{
+    color:#999;
+    font-size:11px;
+    margin:15px 0 10px;
+    text-transform:uppercase;
+}
+
+.card h3{
+    font-size:14px;
+    line-height:1.7;
+    font-weight:500;
+}
+
+.btn-wrapper{
+    
+    margin:50px 0 80px;
+}
+
+.load-btn{
+    text-decoration: none;
+    border:1px solid #000;
+    background:#fff;
+    padding:12px 40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.load-btn:hover{
+    background:#000;
+    color:#fff;
+}
+
+/* Instagram */
+.instagram-section{
+    text-align:center;
+    padding:80px 0;
+}
+
+.instagram-section h2{
+    margin-bottom:20px;
+}
+
+.insta-btn{
+    margin-bottom:40px;
+    padding:10px 25px;
+    border:1px solid #111;
+    background:#fff;
+    cursor:pointer;
+}
+
+.instagram-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+}
+
+.instagram-grid img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}

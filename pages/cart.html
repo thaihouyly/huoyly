@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - Vogue</title>
+    <link rel="stylesheet" href="/e-commerce/assets/css/cart.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css"/>
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+    <script>
+        fetch("/e-commerce/components/navbar.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            })
+    </script>
+    </header>
+
+    <div class="breadcrumbs">
+        <a href="#">Home</a> / <span>Cart</span>
+    </div>
+
+    <main class="cart-wrapper">
+        <div class="page-title">
+            <h1>My Cart</h1>
+            <p>Items are reserved for 60 minutes</p>
+        </div>
+
+        <div class="cart-content">
+            <div class="cart-left">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-container">
+                        <tr class="cart-item" data-id="1" data-price="300">
+                            <td class="product-cell">
+                                <button class="remove-btn" onclick="removeItem(this)">×</button>
+                                <img src="https://images.unsplash.com/photo-1505022610485-0249ba5b3675?w=150" alt="Product Image" class="product-img">
+                                <div class="product-info">
+                                    <h4>Funny Shorts with Mesh Lining Swimwear Bathing Suits</h4>
+                                </div>
+                            </td>
+                            <td class="price-cell">$300</td>
+                            <td class="quantity-cell">
+                                <div class="quantity-control">
+                                    <button onclick="updateQty(this, -1)">-</button>
+                                    <input type="text" value="1" readonly>
+                                    <button onclick="updateQty(this, 1)">+</button>
+                                </div>
+                            </td>
+                            <td class="total-cell">$300</td>
+                        </tr>
+                        <tr class="cart-item" data-id="2" data-price="300">
+                            <td class="product-cell">
+                                <button class="remove-btn" onclick="removeItem(this)">×</button>
+                                <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=150" alt="Product Image" class="product-img">
+                                <div class="product-info">
+                                    <h4>Funny Shorts with Mesh Lining Swimwear Bathing Suits</h4>
+                                </div>
+                            </td>
+                            <td class="price-cell">$300</td>
+                            <td class="quantity-cell">
+                                <div class="quantity-control">
+                                    <button onclick="updateQty(this, -1)">-</button>
+                                    <input type="text" value="1" readonly>
+                                    <button onclick="updateQty(this, 1)">+</button>
+                                </div>
+                            </td>
+                            <td class="total-cell">$300</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="table-actions">
+                    <button class="update-btn" onclick="calculateTotals()">🔄 Update Cart</button>
+                    <div class="subtotal-row">Sub-total: $<span id="table-subtotal">600</span></div>
+                </div>
+
+                <div class="discount-section">
+                    <h3>Got a Discount Code?</h3>
+                    <div class="discount-form">
+                        <input type="text" id="coupon-code" placeholder="Enter Your Code">
+                        <button class="apply-btn" onclick="applyDiscount()">Apply</button>
+                    </div>
+                    <p id="discount-message" style="font-size:12px; margin-top:5px; color: green;"></p>
+                </div>
+            </div>
+
+            <div class="cart-right">
+                <div class="cart-summary-box">
+                    <h3 class="summary-title">Cart Total</h3>
+                    
+                    <div class="summary-row">
+                        <span>Sub-total</span>
+                        <strong>$<span id="summary-subtotal">600</span></strong>
+                    </div>
+
+                    <div class="summary-row" style="align-items: flex-start;">
+                        <span>Shipping</span>
+                        <div class="shipping-options">
+                            <label class="shipping-option">
+                                <span>Flat rate: $10</span>
+                                <input type="radio" name="shipping" value="10" checked onclick="calculateTotals()">
+                            </label>
+                            <label class="shipping-option">
+                                <span>Free shipping</span>
+                                <input type="radio" name="shipping" value="0" onclick="calculateTotals()">
+                            </label>
+                            <label class="shipping-option">
+                                <span>Local pickup</span>
+                                <input type="radio" name="shipping" value="0" onclick="calculateTotals()">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>$<span id="summary-grand-total">610</span></span>
+                    </div>
+                    <div class="hero-action">
+                      <a href="/e-commerce/pages/CheckOut.html">procced to checkout</a>  
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="recommendations">
+        <h2 class="section-heading">You May Also Like</h2>
+        <div class="carousel-container">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300" class="card-img" alt="Product">
+                <div class="card-title">Under Armour Training stretch woven half zip jacket in white</div>
+                <div class="card-price">$200</div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300" class="card-img" alt="Product">
+                <div class="card-title">Swim Jammers Endurance Long Racing Training Swimsuit</div>
+                <div class="card-price">$200</div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=300" class="card-img" alt="Product">
+                <div class="card-title">Swim Jammers Endurance Long Racing Training Swimsuit</div>
+                <div class="card-price">$200</div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300" class="card-img" alt="Product">
+                <div class="card-title">Funny Shorts with Mesh Lining Swimwear Bathing Suits</div>
+                <div class="card-price">$200</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="instagram"></div>
+<script>
+    fetch("/e-commerce/components/instagram.html")
+    .then(response=>response.text())
+    .then(data=>{
+        document.getElementById("instagram").innerHTML=data;
+    })
+</script>
+
+
+    <div id="footer"></div>
+<script>
+    fetch("/e-commerce/components/footer.html")
+.then(response=>response.text())
+.then(data=>{
+    document.getElementById("footer").innerHTML=data;
+})
+</script>
+<div id="toast"></div>
+
+    <script src="/e-commerce/assets/js/cart.js"></script>
+</body>
+</html>

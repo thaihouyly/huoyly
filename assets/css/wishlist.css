@@ -1,0 +1,242 @@
+/* =========================================
+   VOGUE – WISHLIST PAGE  |  style.css
+   ========================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:     #111111;
+  --white:     #ffffff;
+  --gray-100:  #f7f7f7;
+  --gray-200:  #eeeeee;
+  --gray-400:  #aaaaaa;
+  --gray-600:  #666666;
+  --red:       #e03e3e;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'Jost', sans-serif;
+  --transition: 0.22s ease;
+  --shadow-sm:  0 2px 8px rgba(0,0,0,.07);
+  --shadow-md:  0 6px 24px rgba(0,0,0,.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--black);
+  background: var(--white);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-sans); }
+input { font-family: var(--font-sans); outline: none; border: none; }
+
+/* ── TOP BAR ── */
+
+/* ── ANNOUNCEMENT BAR ── */
+.announcement-bar {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+}
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+  padding: 12px 40px;
+  font-size: 12px;
+  color: var(--gray-400);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.breadcrumb a:hover { color: var(--black); }
+
+/* ── MAIN ── */
+.main-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ── PAGE HEADING ── */
+.page-heading {
+  text-align: center;
+  padding: 48px 0 40px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.page-heading h1 {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  font-size: 13px;
+  color: var(--gray-600);
+  font-weight: 300;
+}
+
+/* ── WISHLIST TABLE ── */
+.wishlist-container {
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.wishlist-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wishlist-table thead tr {
+  border-bottom: 1.5px solid var(--gray-200);
+}
+
+.wishlist-table thead th {
+  padding: 14px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: left;
+  color: var(--black);
+}
+
+.col-product { width: 40%; }
+.col-price   { width: 20%; }
+.col-status  { width: 20%; }
+
+/* Item Row */
+.wishlist-row {
+  border-bottom: 1px solid var(--gray-200);
+  transition: background var(--transition);
+}
+
+.wishlist-row:last-child { border-bottom: none; }
+.wishlist-row:hover { background: var(--gray-100); }
+
+.wishlist-row td {
+  padding: 20px;
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+/* Remove button */
+.btn-remove {
+  color: var(--gray-400);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all var(--transition);
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.btn-remove:hover {
+  color: var(--red);
+  background: #fef2f2;
+}
+
+/* Product cell */
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.product-thumb {
+  width: 80px;
+  height: 90px;
+  object-fit: cover;
+  background: var(--gray-200);
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.product-thumb-placeholder {
+  width: 80px;
+  height: 90px;
+  background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+  flex-shrink: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-thumb-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e0e0e0 25%, #cacaca 50%, #e0e0e0 75%);
+  background-size: 200% 200%;
+  animation: shimmer 1.8s infinite;
+}
+
+.product-thumb-placeholder svg {
+  position: relative;
+  z-index: 1;
+  color: #aaa;
+}
+
+.product-name {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--black);
+}
+
+/* Price */
+.price-cell { font-weight: 400; font-size: 13.5px; }
+
+/* Status */
+.status-in  { color: var(--black); font-size: 13px; }
+.status-out { color: var(--red);   font-size: 13px; }
+
+/* Add to cart button */
+.btn-add-cart {
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-add-cart:hover {
+  background: #333;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+.btn-add-cart:active { transform: translateY(0); }
+
+.btn-add-cart:disabled {
+  background: var(--gray-400);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── INSTAGRAM SECTION ── */
+

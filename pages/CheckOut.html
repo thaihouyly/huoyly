@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Vogue</title>
+    <link rel="stylesheet" href="/e-commerce/assets/css/CheckOut.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css"/>
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css"/>
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+    <script>
+        fetch("/e-commerce/components/navbar.html")
+        .then(response=>response.text())
+        .then(data=>{
+            document.getElementById("navbar").innerHTML=data;
+        })
+        </script>
+
+
+    <div class="announcement-banner">
+        COVID 19 UPDATE: WORLDWIDE FREESHIP 🚀
+    </div>
+
+    <div class="site-container navigation-breadcrumbs">
+        <a href="#">Home</a> <span class="divider">/</span> <span class="current-page">Checkout</span>
+    </div>
+
+    <main class="site-container main-checkout-layout">
+        <h1 class="checkout-main-title">Checkout</h1>
+        
+        <div class="coupon-activation-bar">
+            Have a coupon? <a href="#" id="coupon-reveal-trigger">Click here to enter</a>
+        </div>
+        
+        <div class="coupon-dropdown-panel panel-collapsed" id="coupon-panel">
+            <div class="coupon-panel-inner">
+                <input type="text" id="coupon-input-field" placeholder="Coupon code">
+                <button type="button" id="apply-coupon-btn">Apply Coupon</button>
+            </div>
+        </div>
+
+        <form id="global-checkout-form" class="checkout-split-grid">
+            
+            <section class="billing-form-section">
+                <h2 class="section-block-title">BILLING DETAILS</h2>
+                
+                <div class="form-grid-row">
+                    <div class="input-field-group">
+                        <label for="bill-first-name">First name*</label>
+                        <input type="text" id="bill-first-name" required>
+                    </div>
+                    <div class="input-field-group">
+                        <label for="bill-last-name">Last name*</label>
+                        <input type="text" id="bill-last-name" required>
+                    </div>
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-company">Company name (optional)</label>
+                    <input type="text" id="bill-company">
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-country">Country / Region*</label>
+                    <div class="select-field-custom">
+                        <select id="bill-country" required>
+                            <option value="US">United States (US)</option>
+                            <option value="CA">Canada (CA)</option>
+                            <option value="GB">United Kingdom (UK)</option>
+                            <option value="AU">Australia (AU)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-field-group address-group-gap">
+                    <label for="bill-address-1">Street address*</label>
+                    <input type="text" id="bill-address-1" placeholder="House number and street name" required>
+                    <input type="text" id="bill-address-2" placeholder="Apartment, suite, unit, etc. (optional)">
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-city">Town / City*</label>
+                    <input type="text" id="bill-city" required>
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-state">Country (optional)</label>
+                    <input type="text" id="bill-state">
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-postcode">Postcode*</label>
+                    <input type="text" id="bill-postcode" required>
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-phone">Phone*</label>
+                    <input type="tel" id="bill-phone" required>
+                </div>
+
+                <div class="input-field-group">
+                    <label for="bill-email">Email address*</label>
+                    <input type="email" id="bill-email" required>
+                </div>
+
+                <div class="checkbox-ui-row alternative-shipping-toggle">
+                    <input type="checkbox" id="toggle-shipping-address">
+                    <label for="toggle-shipping-address">Ship to a different address?</label>
+                </div>
+
+                <div class="input-field-group optional-notes-area">
+                    <label for="bill-notes">Order notes (optional)</label>
+                    <textarea id="bill-notes" placeholder="Notes about your order, e.g. special notes for delivery."></textarea>
+                </div>
+            </section>
+
+            <section class="order-overview-section">
+                <div class="sticky-order-wrapper">
+                    <h2 class="section-block-title">YOUR ORDER</h2>
+                    
+                    <table class="order-summary-table">
+                        <thead>
+                            <tr>
+                                <th class="col-product-head">Product</th>
+                                <th class="col-subtotal-head">Sub-total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="line-item-row">
+                                <td class="product-name-cell">Nike Air VaporMax Flyknit 3</td>
+                                <td class="product-price-cell">$300</td>
+                            </tr>
+                            <tr class="line-item-row">
+                                <td class="product-name-cell">Nike Air Max 97</td>
+                                <td class="product-price-cell">$300</td>
+                            </tr>
+                            <tr class="summary-calc-row intermediate-subtotal">
+                                <td class="calc-label-cell">Sub-total</td>
+                                <td class="calc-value-cell" id="order-subtotal-display">$600</td>
+                            </tr>
+                            <tr class="summary-calc-row shipping-methods-panel">
+                                <td class="calc-label-cell">Shipping <i class="fa-regular fa-circle-question info-icon"></i></td>
+                                <td class="calc-value-cell alignment-right-stack">
+                                    <div class="shipping-option-item">
+                                        <label for="ship-flat">Flat rate <span>$10</span></label>
+                                        <input type="radio" id="ship-flat" name="shipping-selection" value="10" checked>
+                                    </div>
+                                    <div class="shipping-option-item">
+                                        <label for="ship-free">Free shipping</label>
+                                        <input type="radio" id="ship-free" name="shipping-selection" value="0">
+                                    </div>
+                                    <div class="shipping-option-item">
+                                        <label for="ship-pickup">Local pickup</label>
+                                        <input type="radio" id="ship-pickup" name="shipping-selection" value="0">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="summary-calc-row ultimate-total-row">
+                                <td class="calc-label-cell">Total</td>
+                                <td class="calc-value-cell" id="order-ultimate-total">$610</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="payment-gateway-module">
+                        <div class="payment-node">
+                            <div class="payment-node-header">
+                                <input type="radio" id="pay-method-bank" name="active-payment-method" value="bank" checked>
+                                <label for="pay-method-bank">Direct bank transfer</label>
+                            </div>
+                            <div class="payment-node-body active-body" id="bank-instructions-panel">
+                                <p>Make your payment directly into our bank account. Please use your Order ID as the payment reference. Your order will not be shipped until the funds have cleared in our account.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-node border-top-divider">
+                            <div class="payment-node-header">
+                                <input type="radio" id="pay-method-cod" name="active-payment-method" value="cod">
+                                <label for="pay-method-cod">Cash on delivery</label>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-node border-top-divider">
+                            <div class="payment-node-header flex-space-between">
+                                <div class="left-radio-label-mix">
+                                    <input type="radio" id="pay-method-paypal" name="active-payment-method" value="paypal">
+                                    <label for="pay-method-paypal">Paypal <i class="fa-regular fa-circle-question info-icon"></i></label>
+                                </div>
+                                <div class="payment-inline-logos">
+                                    <img src="https://img.icons8.com/color/36/visa.png" alt="Visa">
+                                    <img src="https://img.icons8.com/color/36/mastercard.png" alt="Mastercard">
+                                    <img src="https://img.icons8.com/color/36/amex.png" alt="Amex">
+                                    <img src="https://img.icons8.com/color/36/discover.png" alt="Discover">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-ui-row terms-conditions-row">
+                        <input type="checkbox" id="accept-store-terms" required>
+                        <label for="accept-store-terms">I agree to the website <a href="#" class="inline-underline-link">Terms and Conditions</a></label>
+                    </div>
+
+                    <button type="submit" class="execute-order-button">PLACE ORDER</button>
+                </div>
+            </section>
+        </form>
+    </main>
+
+   <div id="instagram"></div>
+<script>
+    fetch("/e-commerce/components/instagram.html")
+.then(response=>response.text())
+.then(data=>{
+    document.getElementById("instagram").innerHTML=data;
+})
+</script>
+
+    <div id="footer"></div>
+<script>
+    fetch("/e-commerce/components/footer.html")
+    .then(response=>response.text())
+    .then(data=>{
+        document.getElementById("footer").innerHTML=data;
+    })
+</script>
+    <div id="toast"></div>
+
+
+    <script src="/e-commerce/assets/js/CheckOut.js"></script>
+</body>
+</html>

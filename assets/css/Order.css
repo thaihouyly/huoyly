@@ -1,0 +1,129 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    color:#111;
+}
+
+
+
+.breadcrumb{
+    padding:25px 8%;
+    color:#777;
+    font-size:14px;
+}
+
+.tracking-section{
+    padding:60px 8%;
+}
+
+.tracking-section h1{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.tracking-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+}
+
+.tracking-form{
+    flex:1;
+}
+
+.tracking-form p{
+    color:#666;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.tracking-form input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+}
+
+.tracking-form button{
+    background:#000;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    cursor:pointer;
+}
+
+.tracking-image{
+    flex:1;
+    text-align:center;
+}
+
+.tracking-image img{
+    width:350px;
+    max-width:100%;
+}
+
+.steps{
+    padding:80px 8%;
+}
+
+.steps h2{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.step-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.step{
+    text-align:center;
+}
+
+.step i{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.step h4{
+    color:red;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.step p{
+    color:#777;
+    margin-top:10px;
+}
+
+.help{
+    background:#f3f3f3;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.help h2{
+    margin-bottom:15px;
+}
+
+.help p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.help a{
+    background:#000;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    cursor:pointer;
+    text-decoration:none ;
+}
+

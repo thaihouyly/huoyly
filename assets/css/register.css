@@ -1,0 +1,351 @@
+/* ===========================
+   LOGIN PAGE — login.css
+   =========================== */
+
+/* RESET & BASE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f0f0;
+  min-height: 100vh;
+  color: #333;
+}
+
+
+
+/* ================================
+   CREATE ACCOUNT PAGE — style.css
+   ================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.breadcrumb {
+  background-color: #111;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.breadcrumb a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin: 0 6px;
+  color: #888;
+}
+
+.breadcrumb .current {
+  color: #fff;
+  font-weight: 700;
+}
+
+.breadcrumb a.nav-link,
+.breadcrumb a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== VERTICAL DIVIDER ===== */
+.divider-v {
+  background: #e2e8f0;
+  width: 1px;
+  align-self: stretch;
+}
+
+/* ===== COLUMNS ===== */
+.left-col,
+.right-col {
+  padding: 36px 32px;
+}
+
+/* ===== COLUMN TITLE ===== */
+.col-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 28px;
+  line-height: 1.3;
+}
+
+/* ===== SOCIAL BUTTONS ===== */
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+  width: fit-content;
+  min-width: 200px;
+}
+
+.btn-social svg {
+  flex-shrink: 0;
+}
+
+.btn-social:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.btn-social:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ===== FORM FIELDS ===== */
+.field-group {
+  margin-bottom: 20px;
+}
+
+.field-group label {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #0f172a;
+  margin-bottom: 7px;
+}
+
+.field-group input {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition:
+    outline 0.15s,
+    border-color 0.15s;
+  font-family: inherit;
+}
+
+.field-group input:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgba(37, 99, 235, 0.25);
+}
+
+.field-group input::placeholder {
+  color: #94a3b8;
+}
+
+/* ===== TERMS ROW ===== */
+.terms-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.custom-checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.checkbox-box svg {
+  width: 10px;
+  height: 10px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.custom-checkbox input:checked ~ .checkbox-box {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.custom-checkbox input:checked ~ .checkbox-box svg {
+  opacity: 1;
+}
+
+.custom-checkbox:focus-within .checkbox-box {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.terms-text {
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.terms-link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.terms-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.btn-submit {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.18s;
+  font-family: inherit;
+}
+
+.btn-submit:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.btn-submit:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ===== LOGIN LINK ===== */
+.login-link {
+  margin-top: 20px;
+  font-size: 13.5px;
+  color: #0f172a;
+  text-align: center;
+}
+
+.login-link a {
+  color: #1d4ed8;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .divider-v {
+    width: 100%;
+    height: 1px;
+  }
+
+  .left-col,
+  .right-col {
+    padding: 28px 22px;
+  }
+
+  .btn-social {
+    min-width: unset;
+    width: 100%;
+  }
+}

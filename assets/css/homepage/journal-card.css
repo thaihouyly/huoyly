@@ -1,0 +1,105 @@
+/* --- CSS សម្រាប់ JOURNAL --- */
+.journal-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.journal-section .section-header {
+  display: flex;
+  justify-content: center; 
+  text-align: center;
+  margin-bottom: 45px; 
+}
+
+.journal-section .section-header h2 {
+  
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #111111;
+  position: relative;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px; 
+}
+
+.journal-card {
+  text-align: center;
+  cursor: pointer;
+}
+
+.journal-img-wrapper {
+  width: 100%;
+  height: 400px; 
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+  background-color: #f7f7f7;
+}
+
+.journal-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease; 
+}
+
+
+.journal-card:hover .journal-img-wrapper img {
+  transform: scale(1.05); 
+  filter: brightness(0.9);
+}
+
+.journal-date {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  color: #888888;
+  letter-spacing: 2px; 
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.journal-name {
+
+  font-family: 'Jost', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #1a1a1a;
+  max-width: 90%;
+  margin: 0 auto;
+  transition: color 0.3s ease; 
+}
+
+
+.journal-card:hover .journal-name {
+  color: #666666; 
+}
+
+
+@media (max-width: 992px) {
+  .journal-img-wrapper {
+    height: 320px; 
+  }
+}
+
+@media (max-width: 768px) {
+  .journal-section {
+    margin: 50px auto;
+  }
+  .journal-section .section-header h2 {
+    font-size: 1.8rem;
+  }
+  .journal-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .journal-img-wrapper {
+    height: 380px;
+  }
+}

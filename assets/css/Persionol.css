@@ -1,0 +1,219 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f5f7;
+    padding:40px;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:300px 1fr 350px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.profile-card,
+.settings-card,
+.social-card{
+    padding:30px;
+    border-right:1px solid #ececec;
+}
+
+.social-card{
+    border-right:none;
+}
+
+h3{
+    color:#777;
+    font-weight:500;
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:120px;
+    height:120px;
+    margin:20px auto;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #f2f2f2;
+}
+
+.profile-card{
+    text-align:center;
+}
+
+.profile-card h2{
+    margin-top:10px;
+    font-size:24px;
+}
+
+.role{
+    color:#999;
+    display:block;
+    margin-top:8px;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin:35px 0;
+}
+
+.stats h3{
+    color:#333;
+    margin-bottom:5px;
+}
+
+.stats p{
+    color:#999;
+    font-size:13px;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+    padding:12px 25px;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.primary{
+    background:#49a8ff;
+    color:#fff;
+}
+
+.primary:hover{
+    background:#2d92f2;
+}
+
+.secondary{
+    background:#fff;
+    border:1px solid #ddd;
+    margin-top:10px;
+}
+
+.slogan{
+    margin-top:40px;
+}
+
+.slogan h4{
+    margin-bottom:5px;
+}
+
+.slogan small{
+    color:#888;
+}
+
+.slogan p{
+    margin-top:20px;
+    color:#666;
+    line-height:1.8;
+}
+
+.section-title{
+    border-bottom:1px solid #eee;
+    padding-bottom:15px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#444;
+    font-size:14px;
+    font-weight:600;
+}
+
+.form-group input,
+select{
+    width:100%;
+    height:45px;
+    border:1px solid #ddd;
+    border-radius:25px;
+    padding:0 15px;
+    outline:none;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+}
+
+.row .form-group{
+    flex:1;
+}
+
+.birthday{
+    margin:25px 0;
+}
+
+.birthday label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.birthday-select{
+    display:flex;
+    gap:10px;
+}
+
+.checkbox{
+    margin:25px 0;
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.checkbox label{
+    color:#666;
+    font-size:14px;
+}
+
+.update-btn,
+.save-btn{
+    width:220px;
+}
+
+.save-btn{
+    margin-top:20px;
+}
+
+@media(max-width:1100px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .profile-card,
+    .settings-card{
+        border-right:none;
+        border-bottom:1px solid #eee;
+    }
+
+    .row{
+        flex-direction:column;
+    }
+
+    .birthday-select{
+        flex-direction:column;
+    }
+}

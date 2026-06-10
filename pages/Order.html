@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Tracking</title>
+
+<link rel="stylesheet" href="/e-commerce/assets/css/Order.css">
+<link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+<link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css">
+<link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    
+
+    <div id="navbar"></div>
+    <script>
+        fetch("/e-commerce/components/navbar.html")
+        .then(response=>response.text())
+        .then(data=>{
+            document.getElementById("navbar").innerHTML=data;
+            })
+        .catch(error=>console.error("Error loading navbar:",error));
+    </script>
+    
+</header>
+
+<!-- Breadcrumb -->
+<section class="breadcrumb">
+    Home / Order Tracking
+</section>
+
+<!-- Tracking -->
+<section class="tracking-section">
+
+    <h1>Order Tracking</h1>
+
+    <div class="tracking-content">
+
+        <div class="tracking-form">
+
+            <p>
+                To track your order please enter your Order ID in the box below
+                and press the "Track" button.
+            </p>
+
+            <input type="text" placeholder="Order ID">
+            <input type="email" placeholder="Billing Email">
+
+            <button id="trackBtn">TRACK MY ORDER</button>
+
+        </div>
+
+        <div class="tracking-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" alt="">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Steps -->
+<section class="steps">
+
+    <h2>Easy 3 Steps</h2>
+
+    <div class="step-container">
+
+        <div class="step">
+            <i class="fa-regular fa-circle-question"></i>
+            <h4>STEP 1</h4>
+            <h3>Get Help ID</h3>
+            <p>We will answer any questions you may have.</p>
+        </div>
+
+        <div class="step">
+            <i class="fa-regular fa-user"></i>
+            <h4>STEP 2</h4>
+            <h3>Enter Your ID</h3>
+            <p>We will answer any questions you may have.</p>
+        </div>
+
+        <div class="step">
+            <i class="fa-regular fa-box"></i>
+            <h4>STEP 3</h4>
+            <h3>Check Being Shipped</h3>
+            <p>We will answer any questions you may have.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Help -->
+<section class="help">
+
+    <h2>Need Help?</h2>
+
+    <p>Get answers to all your questions you might have</p>
+
+    <a href="/e-commerce/pages/contact.html">Contact Us</a>
+
+</section>
+
+<!-- Instagram -->
+<div id="instagram"></div>
+<script>
+    fetch("/e-commerce/components/Instagram.html")
+.then(response=>response.text())
+.then(data=>{
+    document.getElementById("instagram").innerHTML=data;
+    }
+)
+</script>
+
+<!-- Footer -->
+<div id="footer"></div>
+<script>    
+    fetch("/e-commerce/components/footer.html"
+        )
+    .then(response=>response.text() 
+        )
+    .then(data=>{
+        document.getElementById("footer").innerHTML=data;
+        }
+    )
+</script>
+
+
+<script src="/e-commerce/assets/js/Order.js"></script>
+
+</body>
+</html>

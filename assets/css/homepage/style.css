@@ -1,0 +1,281 @@
+/* កំណត់ទម្រង់ទូទៅ (Reset & Base Styles) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fbfbfb 0%, #f3ece7 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- Header Styles --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    background-color: transparent;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    margin: 0 20px;
+    font-size: 14px;
+    font-weight: 400;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #000;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #000;
+    font-weight: 600;
+}
+
+.nav-icons a {
+    color: #000;
+    margin-left: 25px;
+    font-size: 18px;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: inline-block;
+}
+
+.nav-icons a:hover {
+    transform: scale(1.2);
+    color: #b18b74;
+}
+
+/* --- Hero Section Styles --- */
+.hero-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 6% 6% 6%;
+}
+
+.hero-card {
+    background-color: #ffffff; 
+    border-radius: 32px;
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 50px 50px 50px 80px;
+    gap: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* ផ្នែកខាងឆ្វេង (អត្ថបទ) */
+.hero-content {
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: #5a5a5a;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 420px;
+}
+
+/* ប៊ូតុង Shop Now */
+.btn-shop {
+    display: inline-flex;
+    align-items: center;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 40px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    border-radius: 50px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.icon-arrow {
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.btn-shop:hover {
+    background-color: #222;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transform: translateY(-3px);
+}
+
+.btn-shop:hover .icon-arrow {
+    transform: translateX(5px);
+}
+
+
+.hero-image-box {
+    position: relative;
+    width: 100%;
+    height: 220px; /* បង្កើនកម្ពស់ */
+    background-color: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    transition: transform 0.5s ease;
+}
+
+.hero-image-box:hover {
+    transform: scale(1.02); 
+}
+
+.hero-image-box img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover; 
+    object-position: center top;
+}
+
+/* អក្សរនៅលើរូបភាព */
+.img-overlay-text {
+    position: absolute;
+    top: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: rgba(255, 255, 255, 0.7); 
+    padding: 4px 10px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+}
+
+.top-left { left: 25px; }
+.top-center { left: 50%; transform: translateX(-50%); }
+.top-right { right: 25px; }
+
+/* --- ប្រព័ន្ធចលនា (CSS Animations) --- */
+
+.fade-in-down {
+    animation: fadeInDown 1s ease forwards;
+}
+
+.scale-up {
+    animation: scaleUp 1.2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.slide-in-left {
+    opacity: 0;
+    animation: slideInLeft 1s cubic-bezier(0.165, 0.84, 0.44, 1) 0.3s forwards;
+}
+
+.slide-in-right {
+    opacity: 0;
+    animation: slideInRight 1s cubic-bezier(0.165, 0.84, 0.44, 1) 0.5s forwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive សម្រាប់អេក្រង់តូច/ទូរស័ព្ទ */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+    .nav-links {
+        display: none; 
+    }
+    .hero-card {
+        grid-template-columns: 1fr;
+        padding: 50px 30px;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 48px;
+    }
+    .hero-description {
+        margin: 0 auto 30px auto;
+    }
+    .hero-image-box {
+        height: 450px;
+    }
+}

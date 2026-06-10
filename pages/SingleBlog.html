@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color, Size, Material Swatches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/e-commerce/assets/css/singleBlog.css" />
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/footer.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/topbar.css">
+    <link rel="stylesheet" href="/e-commerce/assets/css/aboutas/instagram.css">
+
+  </head>
+  <div id="navbar"></div>
+  <script>
+fetch("/e-commerce/components/navbar.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+    })
+
+    </script>
+  <body>
+    <!-- BREADCRUMB NAV -->
+    <nav class="breadcrumb-nav">
+      <div class="container">
+        <ul class="breadcrumb">
+          <li><a href="#">Home</a></li>
+          <li class="sep">/</li>
+          <li><a href="#">Journal</a></li>
+          <li class="sep">/</li>
+          <li class="current">Color, Size, Material Swatches</li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-bg">
+        <img src="/e-commerce/assets/images/blog1.png" alt="Hero Background Image" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="hero-date">MAY 17, 2027</p>
+        <h1 class="hero-title">Color, Size, Material Swatches</h1>
+      </div>
+    </header>
+
+    <!-- ARTICLE BODY -->
+    <main class="article-wrapper">
+      <div class="container article-container">
+        <!-- INTRO PARAGRAPH -->
+        <p class="article-intro">
+          Interior design is the art and science of enhancing the interiors,
+          sometimes including the exterior, of a space or building, to achieve a
+          healthier and more aesthetically pleasing environment for the end
+          user. An interior designer is someone who plans, researches,
+          coordinates, and manages such projects.
+        </p>
+
+        <!-- IMAGE 1 — right-aligned -->
+        <figure class="article-figure figure-right">
+          <img
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80"
+            alt="Street style fashion portrait with colorful graffiti backdrop"
+          />
+        </figure>
+
+        <h2 class="article-subheading">Sometimes including the exterior</h2>
+
+        <p class="article-body">
+          Interior design is the art and science of enhancing the interiors,
+          sometimes including the exterior, of a space or building, to achieve a
+          healthier and more aesthetically pleasing environment for the end
+          user. An interior designer is someone who plans, researches,
+          coordinates, and manages such projects.
+        </p>
+
+        <!-- IMAGE 2 — left-aligned -->
+        <figure class="article-figure figure-left">
+          <img
+            src="/e-commerce/assets/images/blog2.png"
+            alt="Man with sunglasses against terracotta wall"
+          />
+          <img
+            src="/e-commerce/assets/images/blog3.png"
+            alt="Man in leather jacket beside classic car"
+          />
+        </figure>
+
+        <p class="article-body">
+          Interior design is the art and science of enhancing the interiors,
+          sometimes including the exterior, of a space or building, to achieve a
+          healthier and more aesthetically pleasing environment for the end
+          user. An interior designer is someone who plans, researches,
+          coordinates, and manages such projects.
+        </p>
+
+        <!-- BLOCKQUOTE -->
+        <blockquote class="article-quote">
+          <p>
+            Interior design is the art and science of enhancing the interior;
+            sometimes including the exterior, of a space or building.
+          </p>
+          <footer>— <cite>FRANK GALINFREY</cite></footer>
+        </blockquote>
+
+        <p class="article-body">
+          Interior design is the art and science of enhancing the interiors,
+          sometimes including the exterior, of a space or building, to achieve a
+          healthier and more aesthetically pleasing environment for the end
+          user. An interior designer is someone who plans, researches,
+          coordinates, and manages such projects.
+        </p>
+
+        <!-- TAGS & SHARE -->
+        <div class="article-meta">
+          <div class="tags">
+            <span class="meta-label">Tags</span>
+            <a href="#" class="tag">Cool</a>
+            <a href="#" class="tag">Vintage</a>
+          </div>
+          <div class="share">
+            <span class="meta-label">Share</span>
+            <div class="share-icons">
+              <a href="#" class="share-btn" aria-label="Share on Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.258 5.63 5.906-5.63Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="share-btn" aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.883v2.26h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="share-btn" aria-label="Share link">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                  />
+                  <path
+                    d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /.article-container -->
+    </main>
+
+    <!-- COMMENTS SECTION -->
+    <section class="comments-section">
+      <div class="container comments-container">
+        <h3 class="comments-heading">2 Comments</h3>
+
+        <div class="comment-list">
+          <article class="comment">
+            <div class="comment-avatar">
+              <img
+                src="/e-commerce/assets/images/avatar1.png"
+                alt="Oscar Jimenez avatar"
+              />
+            </div>
+            <div class="comment-body">
+              <div class="comment-meta">
+                <span class="comment-author">Oscar Jimenez</span>
+                <span class="comment-date">Published on 13 May, 2027</span>
+              </div>
+              <p class="comment-text">
+                Interior design is the art and science of enhancing the
+                interiors for the end user. An interior designer is someone who
+                plans, researches, coordinates, and manages such projects.
+              </p>
+            </div>
+          </article>
+
+          <article class="comment">
+            <div class="comment-avatar">
+              <img
+                src="https://i.pravatar.cc/40?img=47"
+                alt="Pam shipping avatar"
+              />
+            </div>
+            <div class="comment-body">
+              <div class="comment-meta">
+                <span class="comment-author"
+                  >Pam shipping &amp; support, Lara W.</span
+                >
+                <span class="comment-date">Published on 15 May, 2027</span>
+              </div>
+              <p class="comment-text">
+                Enhancing the interiors, sometimes including the exterior, of a
+                space or building, to achieve a healthier and more aesthetically
+                pleasing environment.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- /.comment-list -->
+
+        <!-- COMMENT FORM -->
+        <div class="comment-form-wrapper">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Your name here" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Your email here" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Your comment"
+            ></textarea>
+          </div>
+          <p class="form-notice">
+            Please note, comments must be approved before they are published.
+          </p>
+          <button class="btn-submit" id="submitBtn">POST COMMENT</button>
+        </div>
+      </div>
+      <div id="instagram"></div>
+<script>
+  // Load instagram component
+  fetch('/e-commerce/components/Instagram.html')
+  .then(response=>response.text())
+  .then(data=>{
+    document.getElementById("instagram").innerHTML=data;
+  })
+
+</script>
+      <!-- /.comments-container -->
+    </section>
+    <div id="footer"></div>
+    <script>
+fetch("/e-commerce/components/footer.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("footer").innerHTML = data;
+    })
+
+    </script>
+
+    <script src="/e-commerce/assets/js/SingleBlog.js"></script>
+  </body>
+</html>
